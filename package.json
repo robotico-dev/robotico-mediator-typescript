@@ -1,0 +1,22 @@
+{
+  "name": "@robotico/mediator",
+  "version": "0.1.0",
+  "description": "Robotico Mediator — CQRS-style request/handler dispatch for TypeScript.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist/**/*"],
+  "scripts": {
+    "build": "tsc",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:1})\""
+  },
+  "keywords": ["robotico", "mediator", "cqrs", "request", "handler"],
+  "author": "Robotico",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/robotico-dev/robotico-mediator-typescript"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}
