@@ -176,7 +176,9 @@ describe("Mediator", () => {
         try {
           return await next();
         } catch (e) {
-          throw new Error(`wrapped:${(e as Error).message}`);
+          throw new Error(`wrapped:${(e as Error).message}`, {
+            cause: e,
+          });
         }
       },
     };
