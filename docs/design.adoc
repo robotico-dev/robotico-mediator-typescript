@@ -1,0 +1,15 @@
+= @robotico-dev/mediator — design
+
+== Goals
+
+* CQRS-style `send(request)` dispatch with optional pipeline behaviors.
+* Stable registry keys via `static mediatorKey` or `defineMediatorRequestKey` (bundler-safe).
+* Command validation aligned with C# `ValidationPipelineBehavior` + `IValidator<T>` using `@robotico-dev/result` `ResultVoid`.
+
+== Validation pipeline
+
+`ValidationPipelineBehavior` takes a `ValidatorResolver`: for each request, return an `IValidator` or `undefined`. If present, `validate` runs before the handler; on failure the behavior returns the failed `ResultVoid` as the response type (short-circuit). Intended for handlers typed as `IRequestHandler<..., ResultVoid>`.
+
+== Quality bar
+
+See link:../../docs/adr/0001-quality-bar.md[ADR 0001]: strict TypeScript, one top-level type per file (except exemptions), ≥95% coverage, Typedoc API, property tests where useful.

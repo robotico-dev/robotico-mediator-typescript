@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stryker-mutator/stryker-js/master/packages/core/schema/stryker-schema.json",
+  "packageManager": "npm",
+  "testRunner": "vitest",
+  "vitest": { "configFile": "vitest.config.ts" },
+  "coverageAnalysis": "perTest",
+  "mutate": ["src/**/*.ts"],
+  "ignorePatterns": ["dist", "**/*.test.ts", "**/index.ts", "**/*.fixture.ts"],
+  "reporters": ["html", "clear-text", "progress"],
+  "thresholds": { "high": 98, "low": 95, "break": 95 }
+}

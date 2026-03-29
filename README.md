@@ -1,16 +1,90 @@
-# @robotico/mediator
+# @robotico-dev/mediator
 
-Lightweight mediator for TypeScript. CQRS-style request/handler dispatch with pipeline behaviors. Aligned with Robotico C# Mediator.
+CQRS-style dispatch: register handlers by **request class** or **stable symbol key**, `send`, and ordered **pipeline behaviors** (middleware). Aligned with Robotico.Mediator (C#).
 
-## Installation
+## Install
 
 ```bash
-npm install @robotico/mediator
+npm install @robotico-dev/mediator @robotico-dev/result
 ```
+
+`@robotico-dev/result` is required for `ValidationPipelineBehavior` / `IValidator` (peer dependency).
+
+Publish to GitHub Packages uses the same `publishConfig` as other `@robotico-dev/*` libraries (see foundation packages).
 
 ## Usage
 
-*(Implement IMediator, request/handler registration, pipeline behaviors; consider @robotico/result for command results.)*
+Register with the **constructor** of the request (plain object literals are not supported).
+
+### Bundler-safe dispatch
+
+After minification, constructor identity can be unreliable. Use `defineMediatorRequestKey` and `static mediatorKey`, or set `mediatorRegistryKey` on each request instance:
+
+```ts
+import {
+  Mediator,
+  defineMediatorRequestKey,
+  type IRequest,
+  type IRequestHandler,
+} from "@robotico-dev/mediator";
+
+const GetUserKey = defineMediatorRequestKey("GetUser");
+
+class GetUser implements IRequest<{ name: string }> {
+  static readonly mediatorKey = GetUserKey;
+  constructor(readonly id: string) {}
+}
+
+class GetUserHandler implements IRequestHandler<GetUser, { name: string }> {
+  handle() {
+    return { name: "Ada" };
+  }
+}
+
+const mediator = new Mediator();
+mediator.register(GetUser, new GetUserHandler());
+```
+
+### Validation pipeline (`ResultVoid` commands)
+
+Install peer **`@robotico-dev/result`**. Use `ValidationPipelineBehavior` with a `ValidatorResolver` so invalid commands short-circuit with a validation `ResultVoid` before the handler runs (same idea as C# `ValidationPipelineBehavior`).
+
+```ts
+import { success, validationErrorVoid } from "@robotico-dev/result";
+import {
+  Mediator,
+  ValidationPipelineBehavior,
+  defineMediatorRequestKey,
+  type IRequest,
+  type IRequestHandler,
+  type IValidator,
+} from "@robotico-dev/mediator";
+
+const CmdKey = defineMediatorRequestKey("CreateUser");
+class CreateUser implements IRequest<import("@robotico-dev/result").ResultVoid> {
+  static readonly mediatorKey = CmdKey;
+  constructor(readonly email: string) {}
+}
+
+const validator: IValidator<CreateUser> = {
+  validate: (c) =>
+    c.email.includes("@")
+      ? success()
+      : validationErrorVoid({ email: ["invalid"] }),
+};
+
+const mediator = new Mediator([
+  new ValidationPipelineBehavior((req) =>
+    req instanceof CreateUser ? validator : undefined
+  ),
+]);
+```
+
+Errors expose stable `code` values (e.g. `ROBOTICO_MEDIATOR_HANDLER_NOT_FOUND`) for monitoring.
+
+## API documentation
+
+Run `npm run docs` to generate TypeDoc under `docs/api/`.
 
 ## License
 
