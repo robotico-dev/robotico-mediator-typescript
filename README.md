@@ -1,4 +1,4 @@
-# @robotico-dev/mediator
+# @robotico/mediator-typescript
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/) [![ESM](https://img.shields.io/badge/module-ESM-FFCA28)](https://nodejs.org/api/esm.html) [![Vitest](https://img.shields.io/badge/tests-Vitest-6E9F18?logo=vitest&logoColor=white)](https://vitest.dev/) [![ESLint](https://img.shields.io/badge/lint-ESLint-4B32C3?logo=eslint&logoColor=white)](https://eslint.org/)
 
@@ -7,12 +7,12 @@ CQRS-style dispatch: register handlers by **request class** or **stable symbol k
 ## Install
 
 ```bash
-npm install @robotico-dev/mediator @robotico-dev/result
+npm install @robotico/mediator-typescript @robotico/result-typescript
 ```
 
-`@robotico-dev/result` is required for `ValidationPipelineBehavior` / `IValidator` (peer dependency).
+`@robotico/result-typescript` is required for `ValidationPipelineBehavior` / `IValidator` (peer dependency).
 
-Publish to GitHub Packages uses the same `publishConfig` as other `@robotico-dev/*` libraries (see foundation packages).
+Publish uses the same `publishConfig` (robotico-downloads npm) as other `@robotico/*-typescript` libraries (see foundation packages).
 
 ## Usage
 
@@ -28,7 +28,7 @@ import {
   defineMediatorRequestKey,
   type IRequest,
   type IRequestHandler,
-} from "@robotico-dev/mediator";
+} from "@robotico/mediator-typescript";
 
 const GetUserKey = defineMediatorRequestKey("GetUser");
 
@@ -49,10 +49,10 @@ mediator.register(GetUser, new GetUserHandler());
 
 ### Validation pipeline (`ResultVoid` commands)
 
-Install peer **`@robotico-dev/result`**. Use `ValidationPipelineBehavior` with a `ValidatorResolver` so invalid commands short-circuit with a validation `ResultVoid` before the handler runs (same idea as C# `ValidationPipelineBehavior`).
+Install peer **`@robotico/result-typescript`**. Use `ValidationPipelineBehavior` with a `ValidatorResolver` so invalid commands short-circuit with a validation `ResultVoid` before the handler runs (same idea as C# `ValidationPipelineBehavior`).
 
 ```ts
-import { success, validationErrorVoid } from "@robotico-dev/result";
+import { success, validationErrorVoid } from "@robotico/result-typescript";
 import {
   Mediator,
   ValidationPipelineBehavior,
@@ -60,10 +60,10 @@ import {
   type IRequest,
   type IRequestHandler,
   type IValidator,
-} from "@robotico-dev/mediator";
+} from "@robotico/mediator-typescript";
 
 const CmdKey = defineMediatorRequestKey("CreateUser");
-class CreateUser implements IRequest<import("@robotico-dev/result").ResultVoid> {
+class CreateUser implements IRequest<import("@robotico/result-typescript").ResultVoid> {
   static readonly mediatorKey = CmdKey;
   constructor(readonly email: string) {}
 }

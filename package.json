@@ -1,5 +1,5 @@
 {
-  "name": "@robotico-dev/mediator",
+  "name": "@robotico/mediator-typescript",
   "version": "1.0.1",
   "description": "Robotico Mediator — CQRS-style dispatch for TypeScript.",
   "type": "module",
@@ -17,7 +17,7 @@
   },
   "sideEffects": false,
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com/",
+    "registry": "https://download.robotico.dev/npm/",
     "access": "public"
   },
   "files": [
@@ -49,13 +49,13 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/robotico-dev/robotico-mediator-typescript"
+    "url": "https://brokkr.robotico.dev/robotico/robotico-mediator-typescript"
   },
   "peerDependencies": {
-    "@robotico-dev/result": "^1.0.1"
+    "@robotico/result-typescript": "^1.0.1"
   },
   "devDependencies": {
-    "@robotico-dev/result": "^1.0.1",
+    "@robotico/result-typescript": "^1.0.1",
     "@cyclonedx/cyclonedx-npm": "^4.0.0",
     "@eslint/js": "^10.0.1",
     "@stryker-mutator/core": "^9.6.0",

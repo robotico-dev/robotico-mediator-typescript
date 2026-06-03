@@ -1,9 +1,13 @@
 # Contributing
 
-## One type per file
+## Versioning
 
-Each file under `src/` defines at most one `type`, `interface`, `class`, or `enum`. Shared intersections (e.g. `RequestCtorWithOptionalMediatorKey`) live in their own modules.
+Semantic Versioning — update `CHANGELOG.md` for every release.
 
-Barrel `index.ts` and test files are exempt from the single-definition rule for re-exports and fixtures.
+**Woodpecker (Brokkr → dvalin):** bump `"version"` in `package.json` only, merge to `main` on `https://brokkr.robotico.dev/robotico/robotico-mediator-typescript`. CI on `https://dvalin.robotico.dev` creates tag `v{version}` and copies the pack tarball to Verdaccio metal (`/var/lib/robotico/robotico-registry/npm/`), served at `https://download.robotico.dev/npm/`. Do not push release tags manually.
 
-See `docs/adr/0001-one-type-per-file.md`.
+**dvalin secret:** `gitea_token` (Brokkr push for tags). Register the repo on dvalin once via `scripts/activate-woodpecker-dvalin.sh`.
+
+## Local verify
+
+`npm run verify` (lint, format, build, coverage, docs as configured in `package.json`).

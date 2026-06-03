@@ -1,4 +1,4 @@
-import { success, validationErrorVoid } from "@robotico-dev/result";
+import { success, validationErrorVoid } from "@robotico/result-typescript";
 import { describe, expect, it, vi } from "vitest";
 
 import { defineMediatorRequestKey } from "./define-mediator-request-key.js";
@@ -11,12 +11,12 @@ import { ValidationPipelineBehavior } from "./validation-pipeline-behavior.js";
 describe("ValidationPipelineBehavior", () => {
   it("short-circuits with validation Result when invalid", async () => {
     const CmdKey = defineMediatorRequestKey("ValidationCmd");
-    class MyCmd implements IRequest<import("@robotico-dev/result").ResultVoid> {
+    class MyCmd implements IRequest<import("@robotico/result-typescript").ResultVoid> {
       static readonly mediatorKey = CmdKey;
       constructor(readonly n: number) {}
     }
 
-    const handler = vi.fn((): import("@robotico-dev/result").ResultVoid =>
+    const handler = vi.fn((): import("@robotico/result-typescript").ResultVoid =>
       success()
     );
     const validator: IValidator<MyCmd> = {
@@ -34,7 +34,7 @@ describe("ValidationPipelineBehavior", () => {
     m.register(MyCmd, {
       handle: handler as IRequestHandler<
         MyCmd,
-        import("@robotico-dev/result").ResultVoid
+        import("@robotico/result-typescript").ResultVoid
       >,
     });
 

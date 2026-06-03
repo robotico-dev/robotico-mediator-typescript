@@ -7,7 +7,7 @@
 ### Added
 
 - `sendWithResult(mediator, request)` returning `Promise<Result<T>>`.
-- Peer `@robotico-dev/result` ^1.0.1.
+- Peer `@robotico/result-typescript` ^1.0.1.
 
 ## [1.0.0]
 

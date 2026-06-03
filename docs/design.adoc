@@ -1,10 +1,10 @@
-= @robotico-dev/mediator — design
+= @robotico/mediator-typescript — design
 
 == Goals
 
 * CQRS-style `send(request)` dispatch with optional pipeline behaviors.
 * Stable registry keys via `static mediatorKey` or `defineMediatorRequestKey` (bundler-safe).
-* Command validation aligned with C# `ValidationPipelineBehavior` + `IValidator<T>` using `@robotico-dev/result` `ResultVoid`.
+* Command validation aligned with C# `ValidationPipelineBehavior` + `IValidator<T>` using `@robotico/result-typescript` `ResultVoid`.
 
 == Validation pipeline
 

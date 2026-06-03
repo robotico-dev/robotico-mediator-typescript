@@ -1,4 +1,4 @@
-import type { ResultVoid } from "@robotico-dev/result";
+import type { ResultVoid } from "@robotico/result-typescript";
 
 /**
  * Validates a request instance; returns void success or a validation error result.

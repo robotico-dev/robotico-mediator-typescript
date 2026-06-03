@@ -3,7 +3,7 @@ import type { IRequest } from "./i-request.js";
 import type { IRequestHandler } from "./i-request-handler.js";
 import type { RequestCtorWithOptionalMediatorKey } from "./request-ctor-with-optional-mediator-key.js";
 import { MEDIATOR_VERSION } from "./mediator-version.js";
-import type { Result } from "@robotico-dev/result";
+import type { Result } from "@robotico/result-typescript";
 import { Mediator } from "./mediator.js";
 import { sendWithResult } from "./mediator-send-result.js";
 import { ValidationPipelineBehavior } from "./validation-pipeline-behavior.js";

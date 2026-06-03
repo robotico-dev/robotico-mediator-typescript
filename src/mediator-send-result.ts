@@ -1,5 +1,5 @@
-import type { Result } from "@robotico-dev/result";
-import { tryAsync } from "@robotico-dev/result";
+import type { Result } from "@robotico/result-typescript";
+import { tryAsync } from "@robotico/result-typescript";
 import type { IRequest } from "./i-request.js";
 import type { Mediator } from "./mediator.js";
 

@@ -1,4 +1,4 @@
-import { isSuccess } from "@robotico-dev/result";
+import { isSuccess } from "@robotico/result-typescript";
 
 import type { IPipelineBehavior } from "./i-pipeline-behavior.js";
 import type { ValidatorResolver } from "./validator-resolver.js";

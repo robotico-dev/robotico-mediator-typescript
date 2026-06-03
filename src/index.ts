@@ -1,5 +1,5 @@
 /**
- * @robotico-dev/mediator — CQRS-style dispatch and pipeline behaviors.
+ * @robotico/mediator-typescript — CQRS-style dispatch and pipeline behaviors.
  *
  * @packageDocumentation
  */

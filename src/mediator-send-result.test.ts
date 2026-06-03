@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isError, isSuccess } from "@robotico-dev/result";
+import { isError, isSuccess } from "@robotico/result-typescript";
 import type { IRequest } from "./i-request.js";
 import type { IRequestHandler } from "./i-request-handler.js";
 import { Mediator } from "./mediator.js";
