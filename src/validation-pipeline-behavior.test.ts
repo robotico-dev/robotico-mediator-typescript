@@ -3,7 +3,6 @@ import { describe, expect, it, vi } from "vitest";
 
 import { defineMediatorRequestKey } from "./define-mediator-request-key.js";
 import type { IRequest } from "./i-request.js";
-import type { IRequestHandler } from "./i-request-handler.js";
 import type { IValidator } from "./i-validator.js";
 import { Mediator } from "./mediator.js";
 import { ValidationPipelineBehavior } from "./validation-pipeline-behavior.js";
@@ -32,10 +31,7 @@ describe("ValidationPipelineBehavior", () => {
       ),
     ]);
     m.register(MyCmd, {
-      handle: handler as IRequestHandler<
-        MyCmd,
-        import("@robotico/result-typescript").ResultVoid
-      >,
+      handle: handler,
     });
 
     const bad = await m.send(new MyCmd(0));

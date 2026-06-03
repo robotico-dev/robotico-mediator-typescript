@@ -20,7 +20,7 @@ export class ValidationPipelineBehavior implements IPipelineBehavior {
     if (validator === undefined) {
       return next();
     }
-    const result = validator.validate(request as unknown);
+    const result = validator.validate(request);
     if (isSuccess(result)) {
       return next();
     }
